@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.example.sharingapp.MainActivity">
+    <item
+        android:id="@+id/contacts"
+        android:title="@string/contacts"/>
+    <item
+        android:id="@+id/remote_jobs"
+        android:title="Remote Jobs"/>
+    <item
+        android:id="@+id/ats_resume"
+        android:title="ATS Resume Creator"/>
+    <item
+        android:id="@+id/social_booster"
+        android:title="Social Media Booster"/>
+    <item
+        android:id="@+id/ai_creative"
+        android:title="AI Creative Production Agent"/>
+    <item
+        android:id="@+id/ai_research"
+        android:title="AI Research Agent"/>
+    <item
+        android:id="@+id/web_version"
+        android:title="Web Version"/>
+</menu>

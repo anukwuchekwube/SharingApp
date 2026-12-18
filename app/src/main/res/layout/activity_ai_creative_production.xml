@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI Creative Production Agent"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="center"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Designed for Creative Agencies &amp; Printing Businesses to process briefs, generate concepts, ad copy, production checklists, and manage revisions."
+            android:textSize="13sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:paddingBottom="16dp" />
+
+        <EditText
+            android:id="@+id/et_design_brief"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Design Brief (e.g., Brand Name, Target Audience, Format: Print Banner / Billboard / Packaging / Social Campaign)"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:layout_marginBottom="12dp"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Creative Task:"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinner_creative_task"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btn_run_creative"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Generate Creative Production Package"
+            android:backgroundTint="@color/colorPrimary"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_generate_image"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🎨 Generate AI Image Concept"
+                android:textSize="12sp"
+                android:backgroundTint="#2563EB"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btn_export_pdf"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📄 Export PDF Report"
+                android:textSize="12sp"
+                android:backgroundTint="#059669"
+                android:textColor="@android:color/white"
+                android:layout_marginStart="4dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_creative_output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Creative Production assets, checklists, ad copy, and approval status will appear here."
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:background="#F8F9FA"
+            android:padding="14dp"
+            android:textIsSelectable="true" />
+
+    </LinearLayout>
+
+</ScrollView>

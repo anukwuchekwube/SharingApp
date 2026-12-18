@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Autonomous AI Research &amp; Intelligence Agent"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:gravity="center"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manus-style Autonomous Agent that executes multi-step planning, searches full scholarship universities, cross-validates data, and works continuously in the background while you do other things or sleep."
+            android:textSize="13sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:paddingBottom="16dp" />
+
+        <EditText
+            android:id="@+id/et_research_topic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Research Topic, Field, or Degree (e.g., Computer Science, Full Scholarship Universities in USA/Europe, AI Trends)"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:layout_marginBottom="12dp"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Autonomous Research Mode:"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinner_research_mode"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btn_run_research"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🤖 Launch Autonomous Research Agent"
+            android:backgroundTint="@color/colorPrimary"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btn_background_agent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌙 Enable Background Mode (Works While You Sleep)"
+            android:backgroundTint="#7C3AED"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_generate_image"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🎨 AI Visual Concept"
+                android:textSize="12sp"
+                android:backgroundTint="#2563EB"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btn_export_pdf"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📄 Export PDF Report"
+                android:textSize="12sp"
+                android:backgroundTint="#059669"
+                android:textColor="@android:color/white"
+                android:layout_marginStart="4dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_report_output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Autonomous AI Intelligence Report and Full Scholarship University matches will appear here."
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:background="#F8F9FA"
+            android:padding="14dp"
+            android:textIsSelectable="true"
+            android:autoLink="web"
+            android:linksClickable="true" />
+
+    </LinearLayout>
+
+</ScrollView>

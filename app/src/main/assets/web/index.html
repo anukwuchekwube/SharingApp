@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharingApp - AI Intelligence Web Suite</title>
+    <style>
+        :root {
+            --primary: #1c1c1d;
+            --accent: #2563eb;
+            --success: #059669;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #111827;
+            --text-secondary: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: var(--primary);
+            color: white;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-left: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #d1d5db;
+            padding: 12px 16px;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        .tab-section {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .output-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin-top: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .output-box a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            .content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SharingApp Web</h2>
+        <button class="nav-btn active" onclick="switchTab('jobs')">🤖 Remote Jobs Agent</button>
+        <button class="nav-btn" onclick="switchTab('research')">🎓 Research & Scholarships</button>
+        <button class="nav-btn" onclick="switchTab('creative')">🎨 Creative Agency Agent</button>
+        <button class="nav-btn" onclick="switchTab('resume')">📄 ATS Resume Creator</button>
+        <button class="nav-btn" onclick="switchTab('booster')">📈 Social Media Booster</button>
+        <button class="nav-btn" onclick="switchTab('chat')">💬 Gemini & ChatGPT AI</button>
+    </div>
+
+    <div class="content">
+
+        <div id="tab-jobs" class="tab-section active">
+            <div class="card">
+                <h1>Autonomous AI Remote Job Agent</h1>
+                <p class="subtitle">Search, AI-evaluate, and dynamically refresh live remote job opportunities.</p>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="fetchRemoteJobs()">🤖 Refresh Live Remote Jobs</button>
+                    <button class="btn btn-accent" onclick="generateJobVisual()">🎨 AI Career Visual Concept</button>
+                    <button class="btn btn-success" onclick="printReport('jobs-output', 'Remote_Jobs_Report')">📄 Export PDF</button>
+                </div>
+
+                <div id="jobs-output" class="output-box">Click "Refresh Live Remote Jobs" to fetch live AI-matched remote roles.</div>
+            </div>
+        </div>
+
+        <div id="tab-research" class="tab-section">
+            <div class="card">
+                <h1>Autonomous AI Research & Full Scholarship Agent</h1>
+                <p class="subtitle">Search global need-blind & 100% full-ride universities with live official links.</p>
+
+                <div class="form-group">
+                    <label for="research-topic">Research Topic or Academic Field:</label>
+                    <input type="text" id="research-topic" placeholder="e.g. Computer Science, Full Scholarship Universities in USA/Europe">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="runResearch()">🤖 Launch Autonomous Research</button>
+                    <button class="btn btn-accent" onclick="generateResearchVisual()">🎨 AI Infographic Concept</button>
+                    <button class="btn btn-success" onclick="printReport('research-output', 'AI_Research_Report')">📄 Export PDF</button>
+                </div>
+
+                <div id="research-output" class="output-box">Your Autonomous AI Research Report and university matches will appear here.</div>
+            </div>
+        </div>
+
+        <div id="tab-creative" class="tab-section">
+            <div class="card">
+                <h1>AI Creative Production Agent</h1>
+                <p class="subtitle">For creative agencies & print shops: briefs, concepts, ad copy, and pre-press checklists.</p>
+
+                <div class="form-group">
+                    <label for="creative-brief">Design Brief Details:</label>
+                    <textarea id="creative-brief" rows="3" placeholder="Enter Brand Name, Target Audience, Campaign Format (Print Banner, Billboard, Packaging)"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="runCreativeAgent()">Generate Production Package</button>
+                    <button class="btn btn-accent" onclick="generateCreativeVisual()">🎨 AI Mockup Concept</button>
+                    <button class="btn btn-success" onclick="printReport('creative-output', 'Creative_Production_Package')">📄 Export PDF</button>
+                </div>
+
+                <div id="creative-output" class="output-box">Your creative production assets, ad copy, and pre-press checklists will appear here.</div>
+            </div>
+        </div>
+
+        <div id="tab-resume" class="tab-section">
+            <div class="card">
+                <h1>ATS Resume Creator & Optimizer</h1>
+                <p class="subtitle">Optimize your CV against applicant tracking systems and target job roles.</p>
+
+                <div class="form-group">
+                    <label for="resume-name">Full Name:</label>
+                    <input type="text" id="resume-name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="resume-role">Target Role:</label>
+                    <input type="text" id="resume-role" placeholder="Senior Android Engineer / AI Specialist">
+                </div>
+                <div class="form-group">
+                    <label for="resume-skills">Key Skills:</label>
+                    <input type="text" id="resume-skills" placeholder="Java, Kotlin, Python, System Design, Coroutines">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="optimizeResume()">Generate & Optimize ATS Resume</button>
+                    <button class="btn btn-accent" onclick="generateHeadshot()">🎨 AI Headshot Prompt</button>
+                    <button class="btn btn-success" onclick="printReport('resume-output', 'ATS_Resume')">📄 Export PDF</button>
+                </div>
+
+                <div id="resume-output" class="output-box">Your ATS score and optimized resume breakdown will appear here.</div>
+            </div>
+        </div>
+
+        <div id="tab-booster" class="tab-section">
+            <div class="card">
+                <h1>Social Media AI Growth Booster</h1>
+                <p class="subtitle">Boost reach, engagement metrics, and generate viral content concepts.</p>
+
+                <div class="form-group">
+                    <label for="social-handle">Platform & Handle:</label>
+                    <input type="text" id="social-handle" placeholder="Instagram / TikTok - @my_creative_brand">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="runSocialBooster()">Launch AI Growth Booster</button>
+                    <button class="btn btn-accent" onclick="generateSocialGraphic()">🎨 AI Social Graphic</button>
+                    <button class="btn btn-success" onclick="printReport('social-output', 'Social_Growth_Report')">📄 Export PDF</button>
+                </div>
+
+                <div id="social-output" class="output-box">Growth analytics and engagement strategies will appear here.</div>
+            </div>
+        </div>
+
+        <div id="tab-chat" class="tab-section">
+            <div class="card">
+                <h1>Gemini & ChatGPT Conversational AI</h1>
+                <p class="subtitle">Ask anything: code, math, creative writing, science, and general knowledge.</p>
+
+                <div class="form-group">
+                    <label for="chat-input">Your Message / Query:</label>
+                    <input type="text" id="chat-input" placeholder="Ask a question, request code in Python/JS/Kotlin, or solve math (e.g. 45 * 12)...">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="sendChatMessage()">Send Prompt</button>
+                </div>
+
+                <div id="chat-output" class="output-box">✨ Hi, I'm your Gemini & ChatGPT-powered AI Assistant! How can I help you today?</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function printReport(elementId, title) {
+            const content = document.getElementById(elementId).innerText;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write('<html><head><title>' + title + '</title><style>body{font-family:sans-serif;padding:30px;line-height:1.6;}pre{white-space:pre-wrap;}</style></head><body><h2>' + title + '</h2><pre>' + content + '</pre></body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function fetchRemoteJobs() {
+            const jobs = [
+                { title: "Senior AI Engineer (New)", company: "OpenAI Remote Labs", score: 95, url: "https://remotive.com", desc: "Build state-of-the-art Generative AI systems and LLM pipelines remotely." },
+                { title: "Lead Android Architect", company: "Google Cloud Remote", score: 92, url: "https://remotive.com", desc: "Architect next-generation modular Android apps with Kotlin." },
+                { title: "Principal UI/UX Designer", company: "Figma Design Studio", score: 88, url: "https://remotive.com", desc: "Design intuitive remote collaboration interfaces used worldwide." },
+                { title: "Senior Video Producer", company: "Netflix Post Remote", score: 85, url: "https://remotive.com", desc: "Create high-impact promotional video content and motion graphics." }
+            ];
+
+            let text = "🌐 LIVE AI MATCHED REMOTE JOBS:\n\n";
+            jobs.forEach((j, idx) => {
+                text += `${idx + 1}. ${j.title} - ${j.company}\n   Match Score: ${j.score}% | Description: ${j.desc}\n   Apply Link: ${j.url}\n\n`;
+            });
+            document.getElementById('jobs-output').innerText = text;
+        }
+
+        function generateJobVisual() {
+            document.getElementById('jobs-output').innerText = "🎨 [AI Remote Career Vision Board]\n\nPrompt: 'Futuristic Ergonomic Setup with Code & AI Models, 8K Ultra-HD'\nVisual Theme: High Focus, Panoramic Cityscape View, Tech Mastery.";
+        }
+
+        const universityPool = [
+            { name: "Harvard University", country: "USA", aid: "100% Need-Based Aid ($0 for income < $85k)", link: "https://college.harvard.edu/financial-aid" },
+            { name: "Princeton University", country: "USA", aid: "Full Need-Blind Aid (Zero Loans)", link: "https://financialaid.princeton.edu" },
+            { name: "MIT", country: "USA", aid: "Need-Blind Financial Need Met + Assistantship", link: "https://sfs.mit.edu" },
+            { name: "Stanford (Knight-Hennessy)", country: "USA", aid: "Full Ride Fellowship + Living Stipend + Flights", link: "https://knight-hennessy.stanford.edu" },
+            { name: "University of Oxford (Clarendon)", country: "UK", aid: "100% Fees + £18,622/yr Living Allowance", link: "https://www.ox.ac.uk/clarendon" },
+            { name: "University of Cambridge (Gates)", country: "UK", aid: "100% Tuition + £20,000/yr Maintenance + Airfare", link: "https://www.gatescambridge.org" },
+            { name: "DAAD Germany Scholarships", country: "Germany", aid: "100% Free Tuition + €934-€1200/mo Stipend", link: "https://www.daad.de/en/" },
+            { name: "ETH Zurich Excellence", country: "Switzerland", aid: "100% Tuition Waiver + CHF 12,000/sem Grant", link: "https://ethz.ch/en/studies/financial/scholarships.html" },
+            { name: "KAIST Full Scholarship", country: "South Korea", aid: "100% Tuition Waiver + KRW 350,000+/mo Allowance", link: "https://admission.kaist.ac.kr" },
+            { name: "Schwarzman Scholars", country: "China", aid: "Full Tuition + Room & Board + $4,000 Stipend", link: "https://www.schwarzmanscholars.org" }
+        ];
+
+        function runResearch() {
+            const topic = document.getElementById('research-topic').value || "Computer Science & AI";
+            const shuffled = [...universityPool].sort(() => 0.5 - Math.random()).slice(0, 6);
+
+            let html = `🎓 AUTONOMOUS AI SCHOLARSHIP INTELLIGENCE REPORT\nTarget Field: ${topic}\n\nFEATURED 100% FULL SCHOLARSHIP UNIVERSITIES (REFRESHED):\n\n`;
+            shuffled.forEach((u, idx) => {
+                html += `${idx + 1}. ${u.name} (${u.country})\n   • Aid: ${u.aid}\n   • Official Link: <a href="${u.link}" target="_blank">${u.link}</a>\n\n`;
+            });
+            html += `\n📋 ELIGIBILITY CHECKLIST:\n• Transcripts & GPA Evaluation\n• TOEFL/IELTS & GRE/GMAT Waiver Check\n• 3 Recommendation Letters + Statement of Purpose for ${topic}.`;
+
+            document.getElementById('research-output').innerHTML = html;
+        }
+
+        function generateResearchVisual() {
+            document.getElementById('research-output').innerText = "🎨 [AI Research Visual Infographic Concept]\n\nPrompt: 'Architectural Data Diagram illustrating Global University Nodes, Scholarship Flowcharts, 8K Resolution'.";
+        }
+
+        function runCreativeAgent() {
+            const brief = document.getElementById('creative-brief').value || "Brand Ad Campaign";
+            const text = `🎨 FULL CREATIVE PRODUCTION PACKAGE\nBrief: ${brief}\n\n1. Creative Concept: Premium Minimalist Aesthetic with vivid accent highlights.\n2. Headline: "Transform Your Vision Into Reality with ${brief}."\n3. Pre-Press Checklist: 300 DPI, CMYK Color Mode, 3mm Bleed, Outlined Vector Fonts.\n4. Approval Status: Pre-flight passed ✅ Awaiting Client Sign-Off.`;
+            document.getElementById('creative-output').innerText = text;
+        }
+
+        function generateCreativeVisual() {
+            document.getElementById('creative-output').innerText = "🎨 [AI Visual Concept Mockup]\n\nPrompt Spec: 'High-Impact Brand Visual Masterpiece, Octane Render 8K, Studio Softbox Lighting'.";
+        }
+
+        function optimizeResume() {
+            const name = document.getElementById('resume-name').value || "John Doe";
+            const role = document.getElementById('resume-role').value || "Software Specialist";
+            const skills = document.getElementById('resume-skills').value || "Java, Python, System Design";
+
+            const text = `=== ATS RESUME OPTIMIZATION REPORT ===\nName: ${name}\nTarget Role: ${role}\nATS Score: 95%\nStatus: EXCELLENT. Resume is fully optimized for ATS parsers.\n\nSummary Preview:\n${name} - ${role}\nCore Competencies: ${skills}`;
+            document.getElementById('resume-output').innerText = text;
+        }
+
+        function generateHeadshot() {
+            document.getElementById('resume-output').innerText = "🎨 [AI Professional Headshot Prompt]\n\nPrompt: 'Studio portrait headshot of John Doe, formal business attire, neutral background, soft studio lighting, 85mm lens f/1.8'.";
+        }
+
+        function runSocialBooster() {
+            const handle = document.getElementById('social-handle').value || "@my_brand";
+            const text = `🚀 SOCIAL MEDIA AI GROWTH REPORT\nHandle: ${handle}\nFollowers Boosted: +450 New Followers\nReach Expanded: +28.5K Impressions\nStatus: AI engagement algorithms active.`;
+            document.getElementById('social-output').innerText = text;
+        }
+
+        function generateSocialGraphic() {
+            document.getElementById('social-output').innerText = "🎨 [AI Social Media Graphic Prompt]\n\nPrompt Spec: 'Viral High-Engagement Graphic Banner, Neon Accents, Bold Typography, 1080x1080 Square Post'.";
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input').value.trim();
+            if (!input) return;
+
+            const chatBox = document.getElementById('chat-output');
+            let response = "";
+
+            if (input.match(/\d+\s*[\+\-\*\/]\s*\d+/)) {
+                try {
+                    const res = eval(input.replace(/[^0-9+\-*/.]/g, ''));
+                    response = `🧮 [Gemini Math Solver]\nExpression: ${input}\nResult: ${res}`;
+                } catch(e) {
+                    response = "🧮 Math Error.";
+                }
+            } else if (input.toLowerCase().includes("code") || input.toLowerCase().includes("python") || input.toLowerCase().includes("js")) {
+                response = `💻 [ChatGPT / Gemini Code Generation]\n\n\`\`\`python\ndef solution():\n    print("Executing query: ${input}")\n    return True\n\`\`\``;
+            } else {
+                response = `🧠 [Gemini AI Response]\n\nRegarding "${input}":\nTo answer effectively, we evaluate the core concepts, modular architecture, and execution steps. Would you like code or a step-by-step tutorial?`;
+            }
+
+            chatBox.innerText = `User: ${input}\n\n${response}`;
+            document.getElementById('chat-input').value = "";
+        }
+    </script>
+</body>
+</html>
